@@ -1,6 +1,6 @@
 # Nikhil Kumar Portfolio
 
-![Portfolio Preview](assets/portfolio-preview.png
+![Portfolio Preview](assets/portfolio-preview.png)
 
 Personal developer portfolio website built using HTML, CSS, and JavaScript.
 
