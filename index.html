@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil Kumar | Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <nav>
+        <div class="logo">NK</div>
+
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+         <button id="theme-toggle">🌙</button>
+    </nav>
+
+    <section class="hero">
+    <div id="particles-js"></div>
+
+    <div class="hero-content">
+        <img src="assets/profile.jpg" alt="Nikhil Profile" class="profile-img">
+
+        <h1>Nikhil Kumar Cheruku</h1>
+        <h2><span id="typing"></span></h2>
+        <button>View My Work</button>
+    </div>
+    </section>
+    
+<section id="about" class="fade-in">
+    <div class="about-container">
+        <h2>About Me</h2>
+        <p>
+            I am a Computer Science graduate passionate about building secure 
+            and scalable applications. I have hands-on experience in Java, 
+            Python, Web Development, Machine Learning, and Android development.
+        </p>
+        <div class="resume-card">
+    <h3>Download Resume</h3>
+    <p>Get a complete overview of my experience, skills, and achievements.</p>
+
+    <a href="assets/resume.pdf" download class="resume-btn">
+        📄 Download PDF
+    </a>
+    </div>
+<div class="social-icons">
+    <a href="https://github.com/NikhilGoud09" target="_blank">
+        <i class="fab fa-github"></i>
+    </a>
+    <a href="https://www.linkedin.com/in/nikhil-cheruku" target="_blank">
+        <i class="fab fa-linkedin"></i>
+    </a>
+</div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Technical Skills</h2>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <div class="skill-info">
+                <span>Python</span>
+                <span>85%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-level" style="width:85%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-info">
+                <span>Java</span>
+                <span>80%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-level" style="width:80%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-info">
+                <span>HTML / CSS</span>
+                <span>90%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-level" style="width:90%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-info">
+                <span>JavaScript</span>
+                <span>75%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-level" style="width:75%"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="projects" class="fade-in">
+    <h2>Projects</h2>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <img src="assets/malware.png" alt="Android Malware Project" class="project-img">
+            <div class="card-inner">
+
+                <h3>Android Malware Detection System</h3>
+                <p>Machine Learning model built using TensorFlow and Scikit-learn to detect Android malware with optimized feature selection.</p>
+                <span>Python • TensorFlow • Scikit-learn</span>
+
+            </div>    
+        </div>
+
+        <div class="project-card">
+            <img src="assets/tourist-app.png" alt="Tourist Guide App" class="project-img">
+            <div class="card-inner">
+
+                <h3>Tourist Guide Mobile Application</h3>
+                <p>Android application integrated with Google Maps API for real-time navigation and location-based services.</p>
+                <span>Java • Android Studio • Google Maps API</span>
+
+            </div>    
+        </div>
+
+    </div>
+</section>
+<section id="contact" class="fade-in">
+    <h2>Contact Me</h2>
+
+<form id="contact-form" class="contact-form">
+
+    <input type="text" 
+           name="from_name" 
+           placeholder="Your Name" 
+           required>
+
+    <input type="email" 
+           name="from_email" 
+           placeholder="Your Email" 
+           required>
+
+    <textarea rows="5" 
+              name="message" 
+              placeholder="Your Message" 
+              required></textarea>
+
+    <button type="submit">Send Message</button>
+
+</form>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

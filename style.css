@@ -1,0 +1,762 @@
+/* ===== Professional Loader ===== */
+
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #0f0f0f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(0, 247, 255, 0.2);
+    border-top: 4px solid #00f7ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+#loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f0f0f;
+    color: white;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    background:#0f0f0f;
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.hero h1 {
+    font-size: 50px;
+    color: #00f7ff;
+}
+
+.hero h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #00f7ff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+/* Navigation Bar */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+#theme-toggle {
+    margin-left: 20px;
+}
+nav .logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #00f7ff;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #00f7ff;
+}
+#skills {
+    padding: 100px 20px;
+    background: #111;
+    text-align: center;
+}
+
+#skills h2 {
+    margin-bottom: 40px;
+}
+
+.skills-container {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.skill-card {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 247, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 247, 255, 0.25);
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 8px;
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-level {
+    height: 100%;
+    background: linear-gradient(90deg, #00f7ff, #6a5acd);
+    border-radius: 10px;
+    transition: width 1s ease;
+}
+
+.show .java { width: 85%; }
+.show .python { width: 80%; }
+.show .html { width: 90%; }
+.show .js { width: 75%; }
+/* Projects Section */
+#projects {
+    padding: 100px 50px;
+    background: #0f0f0f;
+    text-align: center;
+}
+
+#projects h2 {
+    margin-bottom: 50px;
+}
+
+.project-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    width: 330px;
+    padding: 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 247, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px 15px 0 0;
+    transition: transform 0.4s ease;
+}
+.project-card:hover .project-img {
+    transform: scale(1.03);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 247, 255, 0.25);
+}
+
+.project-card {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.project-card.show-card {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s ease;
+}
+/* About Section */
+#about {
+    padding: 120px 20px;
+    background: #111;
+    text-align: center;
+}
+
+.about-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+#about h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #00f7ff;
+}
+
+#about p {
+    color: #ccc;
+    line-height: 1.8;
+    font-size: 17px;
+}
+/* Social Icons */
+.social-icons {
+    margin-top: 25px;
+}
+
+.social-icons a {
+    color: #00f7ff;
+    font-size: 28px;
+    margin: 0 15px;
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: rgb(201, 16, 16);
+    transform: scale(1.2);
+}
+/* Resume Button */
+.resume-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #00f7ff;
+    color: black;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.resume-btn:hover {
+    background: rgb(201, 16, 16);
+    transform: scale(1.05);
+    text-shadow: 0 0 15px #00f7ff;
+}
+
+/* Social Icons */
+.social-icons {
+    margin-top: 25px;
+}
+
+.social-icons a {
+    color: #00f7ff;
+    font-size: 30px;
+    margin: 0 15px;
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: rgb(201, 16, 16);
+    transform: scale(1.2);
+    text-shadow: 0 0 15px #00f7ff;
+}
+/* =============================== */
+/* ULTRA GLASS RESUME CARD */
+/* =============================== */
+
+.resume-card {
+    position: relative;
+    margin-top: 40px;
+    padding: 35px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 255, 255, 0.15);
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+/* Animated Glow Border */
+.resume-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(45deg, #00f7ff, #6a5acd, #00f7ff);
+    background-size: 300% 300%;
+    animation: glowMove 6s linear infinite;
+    -webkit-mask: 
+        linear-gradient(#000 0 0) content-box, 
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+@keyframes glowMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+/* Hover lift effect */
+.resume-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 50px rgba(0, 255, 255, 0.25);
+}
+
+.resume-card h3 {
+    margin-bottom: 10px;
+    font-size: 22px;
+    color: #00f7ff;
+}
+
+.resume-card p {
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+/* Premium Button */
+.resume-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(45deg, #00f7ff, #6a5acd);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+}
+
+.resume-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px rgba(0, 255, 255, 0.9);
+}
+#typing::after {
+    content: "|";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+/* Particles Background */
+
+#particles-js{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:0;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+}
+/* ===================== */
+/*  Style Profile */
+/* ===================== */
+
+.profile-img {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 30px;
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transform-style: preserve-3d;
+}
+
+.profile-img:hover {
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Mobile Responsive section starts here */
+/* ========================= */
+/* 📱 Mobile Responsive */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero h2 {
+        font-size: 18px;
+    }
+
+    .project-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .project-card {
+        width: 90%;
+    }
+
+    #about, #skills, #projects {
+        padding: 50px 20px;
+    }
+
+}
+/* ========================= */
+/* 📱 Mobile Responsive */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero h2 {
+        font-size: 18px;
+    }
+
+    .project-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .project-card {
+        width: 90%;
+    }
+
+    #about, #skills, #projects {
+        padding: 50px 20px;
+    }
+
+}
+/* ========================= */
+/* 📩 Contact Section */
+/* ========================= */
+
+#contact {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #111;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+#contact h2 {
+    margin-bottom: 40px;
+    font-size: 32px;
+    color: #00f7ff;
+}
+
+.contact-form {
+    max-width: 500px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: #222;
+    color: white;
+}
+
+.contact-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #00f7ff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: white;
+    color: black;
+}
+/* ========================= */
+/* ✨ Scroll Animation */
+/* ========================= */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================= */
+/* 🌙 Dark / Light Toggle */
+/* ========================= */
+
+#theme-toggle {
+    background: transparent;
+    border: 2px solid #00f7ff;
+    color: #00f7ff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#theme-toggle:hover {
+    background: #00f7ff;
+    color: black;
+}
+/* Light Mode */
+body.light-mode {
+    background-color: #f4f4f4;
+    color: black;
+}
+
+body.light-mode nav {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+body.light-mode #about,
+body.light-mode #skills,
+body.light-mode #projects,
+body.light-mode #contact {
+    background: white;
+}
+
+body.light-mode .project-card {
+    background: #f0f0f0;
+}
+
+body.light-mode .contact-form input,
+body.light-mode .contact-form textarea {
+    background: #eaeaea;
+    color: black;
+}
+#theme-toggle {
+    position: relative;
+    z-index: 10;
+}
+#theme-toggle {
+    position: fixed;
+    right: 30px;
+    top: 15px;
+    background: #00f7ff;
+    color: black;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 9999;
+}
+/* ===== Hamburger Menu ===== */
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #00f7ff;
+    transition: 0.3s;
+}
+
+/* Animation */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+/* ===== Mobile View ===== */
+
+@media (max-width: 768px) {
+
+    nav ul {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(0, 0, 0, 0.95);
+        width: 200px;
+        flex-direction: column;
+        text-align: center;
+        transform: translateX(100%);
+        transition: 0.3s;
+        padding: 20px 0;
+    }
+
+    nav ul.active {
+        transform: translateX(0);
+    }
+
+    nav ul li {
+        margin: 15px 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+/* ========================= */
+/* EFFECT PROJECT CARD */
+/* ========================= */
+
+.project-container {
+    perspective: 100px;
+}
+
+.project-card {
+    position: relative;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease;
+    overflow: hidden;
+}
+
+.card-inner {
+    padding: 30px;
+    transform-style: preserve-3d;
+}
+
+/* Depth effect */
+.project-card h3,
+.project-card p,
+.project-card span,
+.project-btn {
+    transform: translateZ(40px);
+}
+
+/* Glow light following mouse */
+.project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: radial-gradient(
+        circle at var(--x, 50%) var(--y, 50%),
+        rgba(0, 247, 255, 0.25),
+        transparent 40%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.project-card:hover::after {
+    opacity: 1;
+}
+
+/* Button styling */
+.project-btn {
+    margin-top: 15px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: #00f7ff;
+    border: none;
+    cursor: pointer;
+}
